@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日本語練習 - Class Card</title>
+    <meta name="description" content="Class Card 일본어 연습">
+    <link rel="stylesheet" href="index.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-animation"></div>
+    
+    <div id="home-screen" class="glass-container active">
+        <h1>日本語練習</h1>
+        <p style="font-size: 2rem; font-weight: bold; margin-bottom: 2rem;">클래스카드 일본어 버전</p>
+        <button id="start-btn" class="start-btn">시작하기</button>
+    </div>
+
+    <!-- Category Screen (Compressed) -->
+    <div id="category-screen" class="glass-container hidden" style="max-width: 900px; width: 95%; max-height: 98vh; padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem;">
+        
+        <!-- Profile Widget -->
+        <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.2); padding: 1rem 1.5rem; border-radius: 15px;">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <div style="font-size: 2.5rem; filter: drop-shadow(0 0 10px rgba(255,255,255,0.5));">🧑‍🎓</div>
+                <div style="text-align: left;">
+                    <p style="margin: 0; font-size: 1.2rem; font-weight: bold; color: #fff;">일본어 마스터</p>
+                    <p style="margin: 0; font-size: 0.9rem; color: #f1c40f;">EXP: <span id="profile-exp">0</span></p>
+                </div>
+            </div>
+            <button id="show-profile-btn" class="category-btn" style="padding: 0.5rem 1rem; font-size: 1rem;">상세 통계 📊</button>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; flex: 1; align-items: stretch;">
+            <!-- Left Column -->
+            <div style="display: flex; flex-direction: column; gap: 1rem;">
+                <div style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); flex: 1.5;">
+                    <h3 style="margin-bottom: 0.8rem; font-size: 1.1rem; color: #fff; text-align: left;">📖 기초 문자 익히기</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; height: calc(100% - 2rem);">
+                        <button class="category-btn" data-category="hiragana" style="padding: 0.5rem;">히라가나</button>
+                        <button class="category-btn" data-category="katakana" style="padding: 0.5rem;">가타카나</button>
+                        <button class="category-btn" data-category="hiragana_adv" style="padding: 0.5rem;">탁/요음(히)</button>
+                        <button class="category-btn" data-category="katakana_adv" style="padding: 0.5rem;">탁/요음(가)</button>
+                        <button class="category-btn" id="open-draw-btn" style="padding: 0.5rem; font-size: 0.9rem; background: rgba(46, 204, 113, 0.2); border-color:#2ecc71;">✍️ 스마트 글자 쓰기</button>
+                        <button class="category-btn" id="open-typing-btn" style="padding: 0.5rem; font-size: 0.9rem; background: rgba(243, 156, 18, 0.2); border-color:#f39c12;">⌨️ 로마자 타자</button>
+                    </div>
+                </div>
+                <div style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); flex: 1;">
+                    <h3 style="margin-bottom: 0.8rem; font-size: 1.1rem; color: #fff; text-align: left;">🗣️ 상황별 필수 회화</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; height: calc(100% - 2rem);">
+                        <button class="category-btn" data-category="greetings" style="padding: 0.5rem;">인사말</button>
+                        <button class="category-btn" data-category="travel" style="padding: 0.5rem;">여행 회화</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column -->
+            <div style="display: flex; flex-direction: column; gap: 1rem;">
+                <div style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); flex: 1;">
+                    <h3 style="margin-bottom: 0.8rem; font-size: 1.1rem; color: #fff; text-align: left;">🎓 급수별 JLPT 단어장</h3>
+                    <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center;">
+                        <button class="category-btn" data-category="jlpt_n5" style="flex:1; padding: 0.5rem; font-size: 1rem;">N5</button>
+                        <button class="category-btn" data-category="jlpt_n4" style="flex:1; padding: 0.5rem; font-size: 1rem;">N4</button>
+                        <button class="category-btn" data-category="jlpt_n3" style="flex:1; padding: 0.5rem; font-size: 1rem;">N3</button>
+                        <button class="category-btn" data-category="jlpt_n2" style="flex:1; padding: 0.5rem; font-size: 1rem;">N2</button>
+                        <button class="category-btn" data-category="jlpt_n1" style="flex:1; padding: 0.5rem; font-size: 1rem;">N1</button>
+                    </div>
+                </div>
+                <div style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); flex: 1.5;">
+                    <h3 style="margin-bottom: 0.8rem; font-size: 1.1rem; color: #fff; text-align: left;">🔥 평가 및 특별 응용 모드</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; height: calc(100% - 2rem);">
+                        <button class="start-btn" id="full-test-btn" style="padding: 0.5rem; font-size: 0.9rem; background: rgba(243, 156, 18, 0.4); border-color:#f39c12; width: 100%;">🌟 50음도 무작위</button>
+                        <button class="start-btn" id="arcade-btn" style="padding: 0.5rem; font-size: 0.9rem; background: rgba(155, 89, 182, 0.4); border-color:#9b59b6; width: 100%;">🎮 치열한 오락실</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <button class="back-btn" id="back-to-home" style="margin-top: 0.5rem; padding: 0.8rem;">메인 화면으로 (종료)</button>
+    </div>
+
+    <!-- Subcategory Screen (For Dan Selection) -->
+    <div id="subcategory-screen" class="glass-container hidden" style="max-width: 900px; width: 95%;">
+        <h2 id="subcategory-title" style="margin-bottom: 2rem; font-size: 2rem;">단 선택</h2>
+        <!-- Javascript will populate the grid with Dan options -->
+        <div class="horizontal-grid" id="subcategory-grid">
+            
+        </div>
+        <button class="back-btn" id="back-to-category-from-sub">뒤로 가기</button>
+    </div>
+
+    <!-- Study Screen -->
+    <div id="study-screen" class="glass-container hidden" style="max-width: 800px; width: 90%;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+            <h2 id="study-title" style="font-size: 2rem; margin: 0;">학습 중</h2>
+            <button id="test-btn" class="start-btn" style="padding: 0.5rem 1rem; font-size: 1rem; display: none;">테스트 시작</button>
+        </div>
+        
+        <!-- Flashcard Layout (For Words/Phrases) -->
+        <div class="study-layout" id="flashcard-layout">
+            <button id="prev-btn" class="nav-btn">◀</button>
+            <div class="study-card">
+                <h1 id="study-main-text" style="cursor: pointer; transition: transform 0.2s;" title="클릭해서 발음 듣기">あ</h1>
+                <p id="study-sub-text">a</p>
+                <p style="font-size: 1rem; color: #fff; margin-top: 1rem; opacity: 0.6;">👆 글자를 누르면 발음이 나와요!</p>
+            </div>
+            <button id="next-btn" class="nav-btn">▶</button>
+        </div>
+
+        <div class="study-progress" id="study-progress" style="margin-top: 1rem; opacity: 0.8;">1 / 10</div>
+        <button class="back-btn" id="back-to-category" style="margin-top: 2rem;">목록으로</button>
+    </div>
+
+    <!-- Test Screen -->
+    <div id="test-screen" class="glass-container hidden" style="max-width: 800px; width: 90%;">
+        <h2 id="test-title" style="margin-bottom: 1rem; font-size: 2rem;">테스트 (1/12)</h2>
+        <h1 id="test-question" style="font-size: 5rem; margin-bottom: 2rem;">あ</h1>
+        <div class="category-grid" id="test-options" style="margin-bottom: 1.5rem;">
+            <!-- Options populated here -->
+        </div>
+
+        <div id="test-feedback-container" style="display: none; flex-direction: column; align-items: center; gap: 1rem; margin-top: 1rem;">
+            <p id="test-feedback-text" style="font-size: 1.5rem; font-weight: bold; margin: 0;"></p>
+            <button id="test-next-btn" class="start-btn">다음 문제</button>
+        </div>
+
+        <button class="back-btn" id="quit-test-btn" style="margin-top: 2rem;">테스트 종료</button>
+    </div>
+
+    <!-- Result Screen -->
+    <div id="result-screen" class="glass-container hidden" style="max-width: 600px; width: 90%; max-height: 80vh; overflow-y: auto;">
+        <h1 style="font-size: 4rem; margin-bottom: 1rem;">테스트 완료!</h1>
+        <p id="result-score" style="font-size: 4rem; font-weight: bold; margin-bottom: 1rem; color: #fff;">100점</p>
+        
+        <div id="wrong-answers-container" style="background: rgba(0,0,0,0.2); border-radius: 15px; padding: 1.5rem; margin-bottom: 2rem; display: none;">
+            <h3 style="font-size: 1.8rem; margin-bottom: 1rem; text-align: left;">오답 노트 📝</h3>
+            <div id="wrong-answers-list" style="text-align: left; display: flex; flex-direction: column; gap: 0.8rem;">
+                <!-- Populated via Javascript -->
+            </div>
+        </div>
+
+        <button class="start-btn" id="retry-wrong-btn" style="display: none; background: rgba(231, 76, 60, 0.4); margin-bottom: 1rem; width: 100%;">💡 틀린 문제만 다시 풀기</button>
+        <button class="start-btn" id="retry-test-btn">다시 하기</button>
+        <button class="back-btn" id="finish-test-btn" style="margin-left: 1rem;">돌아가기</button>
+    </div>
+
+    <!-- Memory Game Screen -->
+    <div id="memory-screen" class="glass-container hidden" style="max-width: 800px; width: 90%;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+            <h2 style="font-size: 2rem; margin: 0;">짝맞추기 게임</h2>
+            <p id="memory-score" style="font-size: 1.5rem; font-weight: bold; margin: 0;">남은 쌍: 8</p>
+        </div>
+        <div class="memory-grid" id="memory-grid">
+            <!-- Cards go here -->
+        </div>
+        <button class="back-btn" id="quit-memory-btn" style="margin-top: 2rem;">그놀기 그만</button>
+    </div>
+
+    <!-- Arcade Screen -->
+    <div id="arcade-screen" class="glass-container hidden" style="max-width: 900px; width: 95%; max-height: 98vh; padding: 2rem 1.5rem; display: flex; flex-direction: column;">
+        <h2 style="margin-bottom: 2rem; font-size: 2rem; color: #ff9a9e;">🎮 오락실</h2>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; flex: 1;">
+            <button class="category-btn" id="open-roleplay-btn" style="padding: 1.5rem; justify-content: flex-start; text-align: left; border-color: #f1c40f; background: rgba(241, 196, 15, 0.2);">
+                <span style="font-size:2rem; margin-bottom:0.5rem; display:block;">💬</span>
+                <b>실전 카톡 롤플레잉</b><br><span style="font-size:0.9rem; opacity:0.8;">해석 없이 친구와 대화!</span>
+            </button>
+            <button class="category-btn" id="arcade-acid-hira-btn" style="padding: 1.5rem; justify-content: flex-start; text-align: left; border-color: #2ecc71; background: rgba(46, 204, 113, 0.2);">
+                <span style="font-size:2rem; margin-bottom:0.5rem; display:block;">🌧️</span>
+                <b>산성비 (히라가나)</b><br><span style="font-size:0.9rem; opacity:0.8;">5단계 디펜스 훈련</span>
+            </button>
+            <button class="category-btn" id="arcade-acid-kata-btn" style="padding: 1.5rem; justify-content: flex-start; text-align: left; border-color: #2ecc71; background: rgba(46, 204, 113, 0.2);">
+                <span style="font-size:2rem; margin-bottom:0.5rem; display:block;">🌧️</span>
+                <b>산성비 (가타카나)</b><br><span style="font-size:0.9rem; opacity:0.8;">가타카나 방어 훈련</span>
+            </button>
+            <button class="category-btn" id="arcade-survival-btn" style="padding: 1.5rem; justify-content: flex-start; text-align: left; border-color: #e74c3c; background: rgba(231, 76, 60, 0.2);">
+                <span style="font-size:2rem; margin-bottom:0.5rem; display:block;">⏱️</span>
+                <b>타임어택 서바이벌</b><br><span style="font-size:0.9rem; opacity:0.8;">3초 안에 빠르게!</span>
+            </button>
+            <button class="category-btn" id="arcade-listening-btn" style="padding: 1.5rem; justify-content: flex-start; text-align: left; border-color: #3498db; background: rgba(52, 152, 219, 0.2);">
+                <span style="font-size:2rem; margin-bottom:0.5rem; display:block;">🎧</span>
+                <b>절대음감 리스닝</b><br><span style="font-size:0.9rem; opacity:0.8;">듣고 맞추기</span>
+            </button>
+            <button class="category-btn" id="arcade-memory-btn" style="padding: 1.5rem; justify-content: flex-start; text-align: left; border-color: #9b59b6; background: rgba(155, 89, 182, 0.2);">
+                <span style="font-size:2rem; margin-bottom:0.5rem; display:block;">🃏</span>
+                <b>짝맞추기 메모리</b><br><span style="font-size:0.9rem; opacity:0.8;">기억력 한계 시험</span>
+            </button>
+        </div>
+        <button class="back-btn" id="back-to-category-from-arcade" style="margin-top: 1.5rem;">목록으로</button>
+    </div>
+
+    <!-- Survival Game Screen -->
+    <div id="survival-screen" class="glass-container hidden" style="max-width: 800px; width: 90%;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+            <h2 style="font-size: 2rem; margin: 0; color: #e74c3c;">🔥 타임어택</h2>
+            <p id="survival-score" style="font-size: 1.5rem; font-weight: bold; margin: 0;">점수: 0</p>
+        </div>
+        
+        <div style="width: 100%; height: 20px; background: rgba(255,255,255,0.2); border-radius: 10px; overflow: hidden; margin-bottom: 2rem;">
+            <div id="survival-timer-bar" style="width: 100%; height: 100%; background: #2ecc71; transition: width 0.1s linear, background-color 0.3s;"></div>
+        </div>
+
+        <h1 id="survival-question" style="font-size: 6rem; margin-bottom: 2rem; text-shadow: 0 0 10px rgba(0,0,0,0.5);">あ</h1>
+        
+        <div class="horizontal-grid" id="survival-options">
+            <!-- Populated via JS -->
+        </div>
+
+        <button class="back-btn" id="quit-survival-btn" style="margin-top: 2rem;">항복하기</button>
+    </div>
+
+    <!-- Listening Game Screen -->
+    <div id="listening-screen" class="glass-container hidden" style="max-width: 800px; width: 90%;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+            <h2 id="listening-title" style="font-size: 2rem; margin: 0; color: #3498db;">🎧 리스닝 퀴즈</h2>
+            <p id="listening-progress" style="font-size: 1.5rem; font-weight: bold; margin: 0;">1 / 10</p>
+        </div>
+        
+        <div style="display: flex; justify-content: center; align-items: center; margin-bottom: 2rem; cursor: pointer;" id="listening-play-btn">
+            <div style="width: 120px; height: 120px; border-radius: 50%; background: rgba(52, 152, 219, 0.7); display: flex; justify-content: center; align-items: center; box-shadow: 0 0 20px rgba(52,152,219,0.5); transition: transform 0.2s;">
+                <span style="font-size: 5rem;">🔊</span>
+            </div>
+        </div>
+        
+        <p style="font-size:1rem; opacity:0.8; margin-bottom: 2rem;">스피커를 눌러서 소리를 다시 들을 수 있습니다</p>
+        
+        <div class="category-grid" id="listening-options">
+            <!-- options -->
+        </div>
+        <button class="back-btn" id="quit-listening-btn" style="margin-top: 2rem;">그만하기</button>
+    </div>
+
+    <!-- Acid Rain Game Screen -->
+    <div id="acid-rain-screen" class="glass-container hidden" style="max-width: 800px; width: 95%; max-height: 100vh; height: 95vh; display: flex; flex-direction: column; padding: 1.5rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-shrink: 0;">
+            <div>
+                <h2 id="acid-title" style="font-size: 1.8rem; margin: 0; color: #2ecc71;">🌧️ 산성비 방어</h2>
+                <p id="acid-level" style="font-size: 1.2rem; margin: 0;">단계: 1 / 5</p>
+            </div>
+            <div style="text-align: right;">
+                <p id="acid-score" style="font-size: 1.5rem; font-weight: bold; margin: 0;">점수: 0</p>
+                <p id="acid-lives" style="font-size: 1.2rem; margin: 0;">목숨: ❤️❤️❤️</p>
+            </div>
+        </div>
+        
+        <div id="acid-canvas" style="flex: 1; min-height: 350px; background: rgba(0,0,0,0.5); border-radius: 12px; position: relative; margin-bottom: 1rem; overflow: hidden; border: 2px solid rgba(46, 204, 113, 0.5); box-shadow: inset 0 0 20px rgba(0,0,0,0.8);">
+            <!-- Words drop here -->
+        </div>
+        
+        <div class="category-grid" id="acid-options" style="flex-shrink: 0; gap: 0.8rem; margin-bottom: 0.5rem;">
+            <!-- Buttons go here -->
+        </div>
+
+        <button class="back-btn" id="quit-acid-btn" style="flex-shrink: 0; padding: 1rem;">항복하기</button>
+    </div>
+
+    <!-- Profile Details Screen -->
+    <div id="profile-screen" class="glass-container hidden" style="max-width: 600px; width: 90%;">
+        <h2>📊 내 학습 통계</h2>
+        <div style="display: flex; flex-direction: column; gap: 1rem; margin: 2rem 0; font-size: 1.2rem; text-align: left; background: rgba(0,0,0,0.2); padding: 2rem; border-radius: 15px;">
+            <p>🔥 누적 획득 EXP: <strong id="stat-exp" style="color: #f1c40f;">0</strong></p>
+            <p>📚 학습한 단어/문자 수: <strong id="stat-words" style="color: #3498db;">0</strong></p>
+            <p>🎮 산성비 방어 최고 단계: <strong id="stat-acid" style="color: #2ecc71;">0</strong></p>
+            <p>🎭 성공한 상황극 스토리: <strong id="stat-role" style="color: #9b59b6;">0</strong></p>
+        </div>
+        <button class="back-btn" id="close-profile-btn" style="margin-top: 1rem;">돌아가기</button>
+    </div>
+
+    <!-- Tracing (Drawing) Screen -->
+    <div id="draw-screen" class="glass-container hidden" style="max-width: 600px; width: 90%;">
+        <h2 style="margin-bottom: 2rem; color: #2ecc71;">✍️ 스마트 글자 쓰기</h2>
+        <div style="position: relative; width: 300px; height: 300px; margin: 0 auto 2rem auto; background: rgba(0,0,0,0.5); border-radius: 15px; overflow: hidden; border: 2px dashed #2ecc71;">
+            <div id="draw-target" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 15rem; opacity: 0.15; pointer-events: none; user-select: none;">あ</div>
+            <canvas id="write-canvas" width="300" height="300" style="position: absolute; left: 0; top: 0; touch-action: none; cursor: crosshair;"></canvas>
+        </div>
+        <div style="display: flex; gap: 1rem; justify-content: center; margin-bottom: 1rem;">
+            <button class="back-btn" id="draw-clear-btn" style="background: rgba(231, 76, 60, 0.4); border-color:#e74c3c;">지우기 🗑️</button>
+            <button class="category-btn" id="draw-next-btn" style="background: rgba(46, 204, 113, 0.4); border-color:#2ecc71;">다음 글자 ➡️</button>
+        </div>
+        <button class="back-btn" id="quit-draw-btn">목록으로</button>
+    </div>
+
+    <!-- Roleplay Screen (KakaoTalk Style) -->
+    <div id="roleplay-screen" class="glass-container hidden" style="max-width: 500px; width: 90%; background: #b2c7d9; padding: 0; overflow: hidden; border-radius: 20px;">
+        <div style="background: rgba(0,0,0,0.3); padding: 1rem; color: white;">
+            <h2 style="margin: 0; font-size: 1.5rem;">💬 친구(하나코)와의 톡</h2>
+        </div>
+        <div id="roleplay-chat" style="padding: 1.5rem; min-height: 400px; display: flex; flex-direction: column; gap: 1rem; background: #b2c7d9; overflow-y: auto;">
+            <!-- Player bubble injected here if correct -->
+        </div>
+        <div style="background: #fff; padding: 1rem;">
+            <div id="roleplay-options" style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
+                <!-- Options dynamically injected -->
+            </div>
+            <button id="quit-roleplay-btn" style="margin-top: 1rem; padding: 0.8rem; width:100%; border:none; border-radius: 8px; color: #fff; background: #95a5a6; font-size:1rem; font-weight:bold;">대화방 나가기</button>
+        </div>
+    </div>
+
+    <!-- Typing Screen -->
+    <div id="typing-screen" class="glass-container hidden" style="max-width: 600px; width: 90%;">
+        <h2 style="color: #f39c12; margin-bottom: 2rem;">⌨️ 로마자 타자 연습</h2>
+        <div style="background: rgba(0,0,0,0.3); padding: 3rem 1rem; border-radius: 15px; margin-bottom: 2rem; position: relative;">
+            <p id="typing-progress" style="position: absolute; top:1rem; right:1rem; color:#f1c40f;">1/50</p>
+            <p id="typing-target" style="font-size: 6rem; margin: 0; font-weight: bold; color:white;">あ</p>
+        </div>
+        <input type="text" id="typing-input" autocomplete="off" placeholder="로마자(ex: a)를 입력 후 엔터" style="width: 100%; font-size: 1.5rem; padding: 1rem; text-align: center; border-radius: 10px; border: 2px solid #f39c12; background: rgba(255,255,255,0.9); margin-bottom: 2rem;">
+        <button class="back-btn" id="quit-typing-btn">목록으로 돌아가기</button>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>
